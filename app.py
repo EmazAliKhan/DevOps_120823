@@ -1,8 +1,9 @@
+
 from flask import Flask, jsonify
 
 app = Flask(__name__)
 
-@app.route("/")
+@app.route("/status route")
 def home():
 return jsonify(status="not-ok")
 
