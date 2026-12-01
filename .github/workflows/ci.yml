@@ -3,6 +3,8 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      APP_ENV: ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -11,3 +13,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m py_compile app.py
       - run: echo "Build completed successfully"
+      - run: echo "Running in $APP_ENV"
+      - run: echo "Using secret token"
+        env:
+          TOKEN: ${{secrets.DEMO_TOKEN}}
